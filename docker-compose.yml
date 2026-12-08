@@ -18,7 +18,7 @@ services:
   bitrade-engine:
     build:
       context: .
-      dockerfile: Dockerfile
+      dockerfile: docker/Dockerfile
     ports:
       - "50020:50020"
     environment:
@@ -35,7 +35,7 @@ services:
   bitrade-query:
     build:
       context: .
-      dockerfile: Dockerfile
+      dockerfile: docker/Dockerfile
     ports:
       - "50021:50021"
     environment:
