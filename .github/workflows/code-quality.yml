@@ -21,11 +21,11 @@ jobs:
           sudo apt-get install -y protobuf-compiler libpq-dev pkg-config
 
       - name: Install Rust toolchain
-        uses: actions-rs/toolchain@v1
-        with:
-          toolchain: stable
-          override: true
-          components: rustfmt, clippy
+        # Installs the toolchain named in rust-toolchain.toml (rustup >= 1.28
+        # no longer installs it automatically).
+        run: |
+          rustup show active-toolchain || rustup toolchain install
+          rustc --version
 
       - name: Check code formatting
         run: cargo fmt --all -- --check

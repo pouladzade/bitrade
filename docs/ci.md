@@ -50,7 +50,7 @@ Performs code quality checks. Installs `protobuf-compiler`, `libpq-dev` and `pkg
 
 ## Local Development
 
-To run the same checks locally:
+To run the same checks locally (rustup picks up the toolchain pinned in `rust-toolchain.toml`; run `rustup toolchain install` once to fetch it):
 
 ```bash
 # Install required tools
@@ -83,7 +83,7 @@ The CI workflows use the following environment variables:
 
 The CI system automatically installs:
 
-- Rust toolchain (stable)
+- The Rust toolchain pinned in `rust-toolchain.toml` (1.100.1), installed with `rustup show active-toolchain || rustup toolchain install`
 - `protobuf-compiler`
 - `libpq-dev`
 - `pkg-config`
