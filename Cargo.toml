@@ -11,7 +11,7 @@ repository = "https://github.com/pouladzade/bitrade"
 
 [workspace.dependencies]
 # Database
-diesel = { version = "2.2.8", features = ["postgres", "r2d2", "numeric", "chrono", "uuid"] }
+diesel = { version = "2.3.10", features = ["postgres", "r2d2", "numeric", "chrono", "uuid"] }
 r2d2 = "0.8.10"
 
 # Utilities
@@ -47,8 +47,6 @@ http = "1.0.0"
 # Threading
 crossbeam = "0.8.4"
 crossbeam-channel = "0.5.14"
-
-# Testing
 
 # Workspace crates
 common = { path = "crates/common" }

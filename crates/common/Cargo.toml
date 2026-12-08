@@ -17,5 +17,3 @@ serde.workspace = true
 
 # Error handling
 anyhow.workspace = true
-# Async
-
