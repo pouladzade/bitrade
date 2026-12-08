@@ -8,6 +8,7 @@ use anyhow::Result;
 use common::pagination::*;
 use common::utils;
 use diesel::prelude::*;
+use std::str::FromStr;
 
 impl Repository {
     fn get_order_total_count(&self, filter: OrderFilter) -> Result<i64> {

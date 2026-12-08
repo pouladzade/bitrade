@@ -48,6 +48,8 @@ pub trait TradeDatabaseReader {
 }
 
 pub trait TradeDatabaseWriter {
+    // CQ-04: replace the 13 parameters with a request struct.
+    #[allow(clippy::too_many_arguments)]
     fn execute_limit_trade(
         &self,
         is_buyer_taker: bool,

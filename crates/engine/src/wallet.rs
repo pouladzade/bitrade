@@ -19,7 +19,7 @@ impl<P: DatabaseProvider> WalletService<P> {
     pub fn get_balance(&self, asset: &str, user_id: &str) -> Result<BigDecimal> {
         let balance = self
             .persister
-            .get_wallet(&user_id, asset)
+            .get_wallet(user_id, asset)
             .context("Failed to retrieve balance")?
             .map(|b| b.available)
             .unwrap_or_else(|| BigDecimal::from(0));
@@ -31,7 +31,7 @@ impl<P: DatabaseProvider> WalletService<P> {
     pub fn get_frozen_balance(&self, asset: &str, user_id: &str) -> Result<BigDecimal> {
         let balance = self
             .persister
-            .get_wallet(&user_id, asset)
+            .get_wallet(user_id, asset)
             .context("Failed to retrieve balance")?
             .map(|b| b.locked)
             .unwrap_or_else(|| BigDecimal::from(0));
@@ -46,7 +46,7 @@ impl<P: DatabaseProvider> WalletService<P> {
         }
 
         self.persister
-            .deposit_balance(&user_id, asset, amount.clone())
+            .deposit_balance(user_id, asset, amount.clone())
             .context("Failed to add balance")
     }
 
@@ -57,7 +57,7 @@ impl<P: DatabaseProvider> WalletService<P> {
         }
 
         self.persister
-            .lock_balance(&user_id, asset, amount)
+            .lock_balance(user_id, asset, amount)
             .context("Failed to freeze balance")
     }
 
@@ -68,7 +68,7 @@ impl<P: DatabaseProvider> WalletService<P> {
         }
 
         self.persister
-            .unlock_balance(&user_id, asset, amount.clone())
+            .unlock_balance(user_id, asset, amount.clone())
             .context("Failed to unfreeze balance")
     }
 
@@ -80,7 +80,7 @@ impl<P: DatabaseProvider> WalletService<P> {
 
         self.persister
             .withdraw_balance(
-                &user_id,
+                user_id,
                 asset,
                 amount.clone(), // Reduce available
             )

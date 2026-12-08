@@ -72,7 +72,7 @@ impl From<MatchedTrade> for NewTrade {
             buyer_order_id: trade.buyer_order_id,
             buyer_fee: trade.buyer_fee,
             is_liquidation: Some(trade.is_liquidation),
-            taker_side: trade.taker_side.into(),
+            taker_side: trade.taker_side,
         }
     }
 }

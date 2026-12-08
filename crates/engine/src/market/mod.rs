@@ -35,10 +35,7 @@ where
     P: DatabaseProvider + 'static,
 {
     task_sender: channel::Sender<Task<P>>,
-    persister: Arc<P>,
     market_id: String,
-    base_asset: String,
-    quote_asset: String,
     started: Arc<AtomicBool>, // Track market status
 }
 
@@ -76,11 +73,8 @@ impl<P: DatabaseProvider> Market<P> {
 
         Ok(Self {
             task_sender,
-            persister,
             market_id,
             started,
-            base_asset,
-            quote_asset,
         })
     }
 
