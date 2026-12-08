@@ -1,12 +1,12 @@
 [workspace]
 resolver = "3"
 
-members = [
-    "engine",
-    "database",
-    "common",
-    "query",   
-]
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+license = "Apache-2.0"
+repository = "https://github.com/pouladzade/matching-engine"
 
 [workspace.dependencies]
 # Database
@@ -56,6 +56,10 @@ http = "1.0.0"
 crossbeam = "0.8.4"
 crossbeam-channel = "0.5.14"
 
-common = { path = "./common" }
-database = { path = "./database" }
+# Testing
+mockall = "0.13.1"
+
+# Workspace crates
+common = { path = "crates/common" }
+database = { path = "crates/database" }
 
