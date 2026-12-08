@@ -61,34 +61,6 @@ impl FromStr for OrderSide {
     }
 }
 
-// Represents the MarketRole enum in your application
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-pub enum MarketRole {
-    Maker,
-    Taker,
-}
-
-impl MarketRole {
-    pub fn as_str(&self) -> &'static str {
-        match self {
-            MarketRole::Maker => "MAKER",
-            MarketRole::Taker => "TAKER",
-        }
-    }
-}
-
-impl FromStr for MarketRole {
-    type Err = String;
-
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s.to_uppercase().as_str() {
-            "MAKER" => Ok(MarketRole::Maker),
-            "TAKER" => Ok(MarketRole::Taker),
-            _ => Err(format!("Unknown market role: {}", s)),
-        }
-    }
-}
-
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub enum OrderStatus {
     Open,

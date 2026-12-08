@@ -19,8 +19,6 @@ pub trait OrderDatabaseWriter {
     fn create_order(&self, order_data: NewOrder) -> Result<Order>;
     fn cancel_order(&self, order_id: &str) -> Result<Order>;
     fn cancel_all_orders(&self, market_id: &str) -> Result<Vec<Order>>;
-    fn cancel_all_global_orders(&self) -> Result<Vec<Order>>;
-    fn update_order_status(&self, order_id: &str, status: OrderStatus) -> Result<Order>;
 }
 
 pub trait WalletDatabaseReader {

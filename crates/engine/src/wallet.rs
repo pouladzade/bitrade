@@ -27,18 +27,6 @@ impl<P: DatabaseProvider> WalletService<P> {
         Ok(balance)
     }
 
-    /// Get the frozen balance for a specific asset
-    pub fn get_frozen_balance(&self, asset: &str, user_id: &str) -> Result<BigDecimal> {
-        let balance = self
-            .persister
-            .get_wallet(user_id, asset)
-            .context("Failed to retrieve balance")?
-            .map(|b| b.locked)
-            .unwrap_or_else(|| BigDecimal::from(0));
-
-        Ok(balance)
-    }
-
     /// Add balance to a specific asset
     pub fn deposit(&self, asset: &str, amount: BigDecimal, user_id: &str) -> Result<Wallet> {
         if amount <= BigDecimal::from(0) {
@@ -85,12 +73,5 @@ impl<P: DatabaseProvider> WalletService<P> {
                 amount.clone(), // Reduce available
             )
             .context("Failed to withdraw balance")
-    }
-
-    /// Get all balances for the user
-    pub fn get_all_balances(&self) -> Result<Vec<Wallet>> {
-        // Note: This method assumes you might want to add a method to Repository
-        // to fetch all balances for a user if it doesn't already exist
-        unimplemented!("Implement method to fetch all balances for a user")
     }
 }
