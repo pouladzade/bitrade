@@ -13,7 +13,6 @@ chrono.workspace = true
 uuid.workspace = true
 
 # Serialization
-serde.workspace = true
 
 # Error handling
 anyhow.workspace = true

@@ -24,4 +24,3 @@ serde.workspace = true
 anyhow.workspace = true
 
 # Logging
-log.workspace = true
