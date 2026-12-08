@@ -154,8 +154,8 @@ where
     ) -> Result<Response<ListWalletsResponse>, Status> {
         let req = request.into_inner();
         let pagination = req.pagination.map(|p| Pagination {
-            limit: Some(p.limit as i64),
-            offset: Some(p.offset as i64),
+            limit: Some(p.limit),
+            offset: Some(p.offset),
             order_by: Some(p.order_by),
             order_direction: Some(p.order_direction),
         });
@@ -166,7 +166,6 @@ where
                 WalletFilter {
                     user_id: filter.user_id,
                     asset: filter.asset,
-                    ..Default::default()
                 },
                 pagination,
             )

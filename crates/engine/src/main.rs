@@ -1,5 +1,4 @@
 use bitrade::{config::get_server_address, grpc::server::start_server};
-use env_logger;
 use log::{error, info};
 
 #[tokio::main]

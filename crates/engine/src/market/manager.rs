@@ -12,12 +12,14 @@ use std::sync::{Arc, Mutex};
 use std::thread::{self, JoinHandle};
 use tonic::Status;
 
+type MarketMap<P> = Arc<Mutex<HashMap<String, Arc<Mutex<Market<P>>>>>>;
+
 #[derive(Debug)]
 pub struct MarketManager<P>
 where
     P: DatabaseProvider + 'static,
 {
-    markets: Arc<Mutex<HashMap<String, Arc<Mutex<Market<P>>>>>>,
+    markets: MarketMap<P>,
     market_handles: Arc<Mutex<Vec<JoinHandle<()>>>>,
     persister: Arc<P>,
 }

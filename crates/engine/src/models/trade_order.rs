@@ -2,6 +2,7 @@ use bigdecimal::BigDecimal;
 use database::models::*;
 use serde::{Deserialize, Serialize};
 use std::cmp::Ordering;
+use std::str::FromStr;
 #[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct TradeOrder {
     // Immutable order details

@@ -221,9 +221,9 @@ impl<P: DatabaseProvider> OrderBook<P> {
         }
         if !is_fully_matched {
             self.cancel_order(order.id)?;
-            return Err(anyhow::anyhow!("FOK order not fully matched"));
+            Err(anyhow::anyhow!("FOK order not fully matched"))
         } else {
-            return self.match_limit_order(order);
+            self.match_limit_order(order)
         }
     }
 
@@ -267,8 +267,8 @@ impl<P: DatabaseProvider> OrderBook<P> {
         // Update the market price
         self.market_price = Some(trade_price);
         let is_liquidation = trade_data.is_liquidation.unwrap_or(false);
-        self.handle_market_depth(&buyer);
-        self.handle_market_depth(&seller);
+        self.handle_market_depth(buyer);
+        self.handle_market_depth(seller);
         // Construct the trade object
         let trade = MatchedTrade {
             id: trade_data.id,
@@ -284,7 +284,7 @@ impl<P: DatabaseProvider> OrderBook<P> {
             seller_order_id: trade_data.seller_order_id,
             seller_fee: trade_data.seller_fee,
             is_liquidation,
-            taker_side: trade_data.taker_side.into(),
+            taker_side: trade_data.taker_side,
         };
 
         // Log trade execution
