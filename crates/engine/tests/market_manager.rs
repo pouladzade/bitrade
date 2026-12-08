@@ -176,7 +176,6 @@ fn cancel_all_orders_cancels_every_resting_order() {
 }
 
 #[test]
-#[ignore = "COR-13: a market whose database insert fails stays in memory"]
 fn a_market_that_cannot_be_stored_does_not_exist() {
     let db = db();
     let manager = MarketManager::new(db.clone());

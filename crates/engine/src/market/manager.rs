@@ -93,13 +93,8 @@ impl<P: DatabaseProvider> MarketManager<P> {
             .map_err(|e| anyhow!("Failed to acquire lock on markets: {}", e))?;
 
         if !markets.contains_key(market_id.as_str()) {
-            let market = Arc::new(Mutex::new(Market::new(
-                self.persister.clone(),
-                market_id.to_string(),
-                base_asset.clone(),
-                quote_asset.clone(),
-            )?));
-            markets.insert(market_id.to_string(), market);
+            // Persist first: if the insert fails (for example a duplicate
+            // pair) no in-memory market exists, so nothing is left to clean up.
             self.persister
                 .create_market(NewMarket {
                     id: market_id.clone(),
@@ -125,6 +120,14 @@ impl<P: DatabaseProvider> MarketManager<P> {
                 })
                 .context("Failed to persist market")
                 .map_err(|e| Status::internal(e.to_string()))?;
+
+            let market = Arc::new(Mutex::new(Market::new(
+                self.persister.clone(),
+                market_id.to_string(),
+                base_asset,
+                quote_asset,
+            )?));
+            markets.insert(market_id.to_string(), market);
         }
         println!("market_manager : Created market {}", market_id);
         Ok(())
