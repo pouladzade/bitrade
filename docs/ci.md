@@ -12,14 +12,14 @@ Main continuous integration workflow that runs on every push and pull request.
 **Jobs:**
 
 - **Build and Test**: Compiles the project, runs tests, and performs code quality checks
-- **Security Audit**: Runs `cargo audit` to check for known vulnerabilities
+- **Security Audit**: Runs `cargo audit`. It fails on any vulnerability, so a new advisory turns the check red. Three unmaintained-crate warnings (`chrono`, `humantime`, `pin-utils`) have no fix and do not fail it
 - **Dependency Updates**: Prints the `cargo outdated` report. Informational: the job is marked `continue-on-error`, so newer releases never fail a pull request
 
 **Features:**
 
 - PostgreSQL service container for database tests
 - Rust toolchain caching for faster builds
-- Code formatting and linting checks (Clippy with `-D warnings`)
+- Code formatting and linting checks (Clippy with `-D warnings`). The only `#[allow]`s are `clippy::result_large_err` on the two tonic-generated modules and `clippy::too_many_arguments` on `execute_limit_trade` (until it takes a request struct)
 - Release build verification
 
 ### 2. Database (`database.yml`)
@@ -98,10 +98,7 @@ The CI uses GitHub Actions caching to speed up builds:
 
 ## Branch Protection
 
-Consider setting up branch protection rules for:
-
-- `main` branch
-- `develop` branch
+Branch protection is not enabled yet; the repository owner decides when. Consider rules for the `main` branch (there is no `develop` branch):
 
 Recommended settings:
 

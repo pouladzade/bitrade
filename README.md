@@ -64,7 +64,7 @@ Details are in [Project structure](docs/project-structure.md).
 cargo build --workspace
 cargo test --workspace
 cargo fmt --all
-cargo clippy --workspace --all-targets
+cargo clippy --workspace --all-targets --all-features -- -D warnings
 ```
 
 ## Contributing

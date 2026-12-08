@@ -16,11 +16,11 @@ We use rustfmt to format the code. Run `cargo fmt --all` before committing.
 
 ## Checks
 
-Run these before opening a pull request:
+The toolchain is pinned in `rust-toolchain.toml`; run `rustup toolchain install` once in the checkout so that local checks use the same compiler as CI. Run these before opening a pull request:
 
 ```bash
 cargo fmt --all -- --check
-cargo clippy --workspace --all-targets
+cargo clippy --workspace --all-targets --all-features -- -D warnings
 cargo test --workspace
 ```
 
