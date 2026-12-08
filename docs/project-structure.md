@@ -51,7 +51,8 @@ engine/
 └── tests/
     ├── common/mod.rs       # Shared test helpers
     ├── order_priority.rs   # Price-time priority tests (no database needed)
-    └── pending/            # Tests that are not compiled yet; see its README
+    ├── order_book_scenarios.rs  # Matching scenarios against the in-memory database
+    └── market_manager.rs   # MarketManager tests against the in-memory database
 ```
 
 ### `crates/query`
@@ -82,6 +83,7 @@ database/
     ├── models.rs           # Row structs and enums
     ├── filters.rs          # Query filters
     ├── provider.rs         # Reader/writer traits (DatabaseProvider)
+    ├── memory.rs           # InMemoryDb for tests (feature `test-support`)
     └── repository/         # Trait implementations, one file per table
 ```
 

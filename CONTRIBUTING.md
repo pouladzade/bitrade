@@ -24,6 +24,13 @@ cargo clippy --workspace --all-targets --all-features -- -D warnings
 cargo test --workspace
 ```
 
+Engine tests run against `database::memory::InMemoryDb`, an in-memory
+`DatabaseProvider` enabled by the `test-support` feature, so they need no
+PostgreSQL. A test that describes the correct behaviour of a known audit
+finding is marked `#[ignore = "COR-xx: ..."]`; run those with
+`cargo test -- --ignored` and remove the `ignore` in the pull request that
+fixes the bug.
+
 The Git hooks in `.githooks` run them for you:
 
 ```bash
