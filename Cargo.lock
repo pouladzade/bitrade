@@ -171,26 +171,20 @@ version = "0.1.0"
 dependencies = [
  "anyhow",
  "bigdecimal",
- "chrono",
  "colored",
  "common",
  "config",
  "crossbeam",
- "crossbeam-channel",
  "database",
  "env_logger",
- "http",
  "log",
  "prost",
  "serde",
- "serde_json",
  "thiserror 1.0.69",
  "tokio",
  "tonic",
  "tonic-build",
- "tower 0.5.2",
  "tracing",
- "uuid",
 ]
 
 [[package]]
@@ -266,7 +260,6 @@ dependencies = [
  "anyhow",
  "bigdecimal",
  "chrono",
- "serde",
  "uuid",
 ]
 
@@ -449,7 +442,6 @@ dependencies = [
  "chrono",
  "common",
  "diesel",
- "log",
  "r2d2",
  "serde",
  "uuid",
@@ -1533,17 +1525,13 @@ name = "spot-query"
 version = "0.1.0"
 dependencies = [
  "anyhow",
- "bigdecimal",
- "chrono",
  "common",
  "database",
  "log",
  "prost",
- "serde",
  "tokio",
  "tonic",
  "tonic-build",
- "uuid",
 ]
 
 [[package]]
