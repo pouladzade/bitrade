@@ -19,7 +19,7 @@ and exposes trading and query APIs over gRPC.
 With Docker and Docker Compose installed:
 
 ```bash
-git clone https://github.com/pouladzade/matching-engine.git bitrade
+git clone https://github.com/pouladzade/bitrade.git bitrade
 cd bitrade
 scripts/dev.sh dev
 ```
