@@ -4,11 +4,11 @@
 
 | Tool | Version | Needed for |
 | --- | --- | --- |
-| Rust | 1.89 or newer | Building from source |
+| Rust | 1.100.1 (pinned in `rust-toolchain.toml`; `rust-version` is 1.100) | Building from source. `rustup toolchain install` in the checkout fetches the pinned version with `rustfmt` and `clippy` |
 | `protoc` (protobuf compiler) | any recent | Building from source (the gRPC code is generated at build time) |
 | `libpq` development package | any recent | Building from source (Diesel's PostgreSQL driver) |
 | PostgreSQL | 15 or newer | Running from source |
-| Diesel CLI | 2.x | Running migrations |
+| Diesel CLI | 2.x | Running migrations (the `diesel` library is 2.3) |
 | Docker with Compose | any recent | The Docker workflow |
 
 Installing the system packages:
@@ -92,7 +92,7 @@ All calls below go to the engine (`spot.SpotService`); see the
 cargo build --workspace
 cargo test --workspace
 cargo fmt --all
-cargo clippy --workspace --all-targets
+cargo clippy --workspace --all-targets --all-features -- -D warnings
 ```
 
 To enable the Git hooks that run these checks:
