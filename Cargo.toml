@@ -48,8 +48,6 @@ http = "1.0.0"
 crossbeam = "0.8.4"
 crossbeam-channel = "0.5.14"
 
-# Testing
-
 # Workspace crates
 common = { path = "crates/common" }
 database = { path = "crates/database" }

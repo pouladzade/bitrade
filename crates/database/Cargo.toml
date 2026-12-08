@@ -23,9 +23,5 @@ serde.workspace = true
 # Error handling
 anyhow.workspace = true
 
-# Async
-
 # Logging
 log.workspace = true
-
-# Testing
