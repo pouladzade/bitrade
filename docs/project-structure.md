@@ -10,7 +10,6 @@ bitrade/
 ├── README.md
 ├── CONTRIBUTING.md
 ├── LICENSE
-├── rustfmt.toml
 ├── .env.example            # Template for a local .env
 ├── docker-compose.yml      # Production-style stack
 ├── docker-compose.dev.yml  # Development stack with hot reloading
