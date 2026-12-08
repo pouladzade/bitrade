@@ -3,6 +3,7 @@ name = "bitrade"
 version.workspace = true
 license.workspace = true
 repository.workspace = true
+rust-version.workspace = true
 edition = "2021"
 
 [[bin]]
@@ -17,27 +18,19 @@ tokio.workspace = true
 log.workspace = true
 env_logger.workspace = true
 config.workspace = true
-dotenv.workspace = true
 uuid.workspace = true
-strum.workspace = true
-strum_macros.workspace = true
-diesel_migrations.workspace = true
 chrono.workspace = true
 bigdecimal.workspace = true
 anyhow.workspace = true
 database.workspace = true
 common.workspace = true
-tracing-subscriber.workspace = true
-structopt.workspace = true
 prost.workspace = true
 crossbeam.workspace = true
 tonic.workspace = true
 tracing.workspace = true
 colored.workspace = true
 thiserror.workspace = true
-# New dependencies for gRPC-Web and CORS
-tonic-web.workspace = true       # gRPC-Web support
-http.workspace = true   
+http.workspace = true
 tower.workspace = true
 
 [build-dependencies]

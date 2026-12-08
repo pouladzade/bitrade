@@ -3,16 +3,15 @@ name = "database"
 version.workspace = true
 license.workspace = true
 repository.workspace = true
+rust-version.workspace = true
 edition = "2024"
 
 [dependencies]
 # Database
 diesel.workspace = true
-diesel_migrations.workspace = true
 r2d2.workspace = true
 
 # Utilities
-dotenv.workspace = true
 bigdecimal.workspace = true
 chrono.workspace = true
 uuid.workspace = true
@@ -20,20 +19,13 @@ common.workspace = true
 
 # Serialization
 serde.workspace = true
-serde_json.workspace = true
 
 # Error handling
-thiserror.workspace = true
 anyhow.workspace = true
 
 # Async
-tokio.workspace = true
-futures.workspace = true
-structopt.workspace = true
 
 # Logging
 log.workspace = true
-env_logger.workspace = true
 
 # Testing
-mockall.workspace = true
