@@ -88,16 +88,23 @@ impl<P: DatabaseProvider> OrderBook<P> {
     pub fn cancel_order(&mut self, order_id: String) -> anyhow::Result<bool> {
         self.persister.cancel_order(&order_id)?;
 
-        // Find and update bid depth if needed
-        if let Some(index) = self.bids.iter().position(|o| o.id == order_id) {
-            let order = self.bids.iter().nth(index).unwrap().clone();
+        // Remove the order from the heap itself, not only from the database;
+        // otherwise the next crossing order would match a cancelled order.
+        // `BinaryHeap` has no remove, so rebuild the side that holds it.
+        if let Some(order) = self.bids.iter().find(|o| o.id == order_id).cloned() {
+            self.bids = std::mem::take(&mut self.bids)
+                .into_iter()
+                .filter(|o| o.id != order_id)
+                .collect();
             self.handle_market_depth(&order);
             return Ok(true);
         }
 
-        // Find and update ask depth if needed
-        if let Some(index) = self.asks.iter().position(|o| o.id == order_id) {
-            let order = self.asks.iter().nth(index).unwrap().clone();
+        if let Some(order) = self.asks.iter().find(|o| o.id == order_id).cloned() {
+            self.asks = std::mem::take(&mut self.asks)
+                .into_iter()
+                .filter(|o| o.id != order_id)
+                .collect();
             self.handle_market_depth(&order);
             return Ok(true);
         }
