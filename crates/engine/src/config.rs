@@ -1,5 +1,3 @@
-use anyhow::Result;
-use config::{Config, Environment, File};
 use serde::Deserialize;
 use std::env;
 
@@ -43,20 +41,6 @@ impl Default for AppConfig {
             },
         }
     }
-}
-
-pub fn load_config() -> Result<AppConfig> {
-    let config = Config::builder()
-        // Start with default values
-        .add_source(File::with_name("config/default").required(false))
-        // Add local config file
-        .add_source(File::with_name("config/local").required(false))
-        // Add environment variables with prefix "BITRADE_"
-        .add_source(Environment::with_prefix("BITRADE").separator("_"))
-        .build()?;
-
-    let app_config: AppConfig = config.try_deserialize()?;
-    Ok(app_config)
 }
 
 pub fn get_database_url() -> String {

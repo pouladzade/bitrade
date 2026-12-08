@@ -1,13 +1,7 @@
 use bigdecimal::BigDecimal;
 use database::models::NewTrade;
 use serde::{Deserialize, Serialize};
-use std::convert::TryFrom;
 
-#[derive(Debug, Serialize, Deserialize, Clone, Copy, PartialEq)]
-pub enum TakerSide {
-    Buy,
-    Sell,
-}
 #[derive(Debug, Serialize, Deserialize, Clone)]
 pub struct MatchedTrade {
     pub id: String,
@@ -29,33 +23,6 @@ pub struct MatchedTrade {
     pub taker_side: String,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, Copy, PartialEq)]
-pub enum MarketRole {
-    Maker, // Order was on the book and matched
-    Taker, // Order was matched immediately
-}
-
-impl TryFrom<&str> for MarketRole {
-    type Error = String;
-
-    fn try_from(value: &str) -> Result<Self, Self::Error> {
-        match value {
-            v if v.eq_ignore_ascii_case("MAKER") => Ok(MarketRole::Maker),
-            v if v.eq_ignore_ascii_case("TAKER") => Ok(MarketRole::Taker),
-            _ => Err(format!("Invalid MarketRole: {}", value)),
-        }
-    }
-}
-
-impl From<MarketRole> for String {
-    fn from(role: MarketRole) -> Self {
-        match role {
-            MarketRole::Maker => "MAKER".to_string(),
-            MarketRole::Taker => "TAKER".to_string(),
-        }
-    }
-}
-
 impl From<MatchedTrade> for NewTrade {
     fn from(trade: MatchedTrade) -> Self {
         Self {
@@ -73,15 +40,6 @@ impl From<MatchedTrade> for NewTrade {
             buyer_fee: trade.buyer_fee,
             is_liquidation: Some(trade.is_liquidation),
             taker_side: trade.taker_side,
-        }
-    }
-}
-
-impl From<TakerSide> for String {
-    fn from(side: TakerSide) -> Self {
-        match side {
-            TakerSide::Buy => "BUY".to_string(),
-            TakerSide::Sell => "SELL".to_string(),
         }
     }
 }

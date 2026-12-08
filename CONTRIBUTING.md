@@ -12,7 +12,7 @@ Please read this document before you start working on the project.
 
 ## Code style
 
-We use rustfmt to format the code. Run `cargo fmt --all` before committing.
+We use rustfmt with its default settings to format the code. Run `cargo fmt --all` before committing.
 
 ## Checks
 

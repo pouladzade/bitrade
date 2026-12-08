@@ -67,7 +67,7 @@ impl<P: DatabaseProvider + Send + Sync + 'static> SpotService for SpotServiceImp
         let market_manager = self.market_manager.write().await;
         market_manager
             .stop_market(&market_id)
-            .context("Failed to create market")
+            .context("Failed to stop market")
             .map_err(|e| Status::internal(e.to_string()))?;
 
         Ok(Response::new(StopMarketResponse {
@@ -85,7 +85,7 @@ impl<P: DatabaseProvider + Send + Sync + 'static> SpotService for SpotServiceImp
         let market_manager = self.market_manager.write().await;
         let _ = market_manager
             .start_market(&market_id)
-            .context("Failed to create market")
+            .context("Failed to start market")
             .map_err(|e| Status::internal(e.to_string()))?;
         Ok(Response::new(StartMarketResponse {
             success: true,
