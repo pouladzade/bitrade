@@ -1,6 +1,7 @@
-# CI/CD Setup
+# CI
 
-This project uses GitHub Actions for continuous integration and deployment.
+This project uses GitHub Actions for continuous integration. The workflows
+live in [`.github/workflows`](../.github/workflows).
 
 ## Workflows
 
@@ -27,9 +28,9 @@ Handles database migrations and schema validation.
 
 **Triggers:**
 
-- Changes to database migrations
-- Changes to database source code
-- Changes to Cargo.toml or Cargo.lock
+- Changes under `crates/database/migrations/`
+- Changes under `crates/database/src/`
+- Changes to `Cargo.toml` or `Cargo.lock`
 
 **Jobs:**
 
@@ -45,8 +46,16 @@ Performs comprehensive code quality checks.
 - Linting with `clippy`
 - Unused dependency detection
 - Dead code detection
-- Workspace structure validation
+- Workspace structure validation (`crates/*`, `docs/`, `scripts/`)
 - TODO/FIXME comment detection
+
+### 4. Rust (`rust.yml`)
+
+Minimal build-and-test workflow on pushes and pull requests to `main`.
+
+### 5. SLSA provenance (`generator-generic-ossf-slsa3-publish.yml`)
+
+Generates SLSA level 3 provenance for release artifacts.
 
 ## Local Development
 

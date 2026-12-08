@@ -1,12 +1,27 @@
-target
-.idea
-.vscode
-.DS_Store
+# Build output
+target/
 *.profraw
-Makefile
-.vscode
+
+# Local environment
+.env
 *.env
 *.env.local
 *.env.development.local
 *.env.test.local
 *.env.production.local
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+
+# AI agent instructions (local to each checkout)
+AGENTS.md
+CLAUDE.md
+.claude/
+
+# Internal project audit (local only)
+docs/audit/
+
+# Misc
+Makefile
