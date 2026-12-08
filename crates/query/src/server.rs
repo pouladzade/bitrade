@@ -9,7 +9,7 @@ use tonic::transport::Server;
 
 pub async fn start_server(address: String) -> Result<(), Box<dyn std::error::Error>> {
     let adr = address.parse().unwrap();
-    info!("P2P Server listening on {}", address);
+    info!("Spot query server starting on {}", address);
 
     let database_url = env::var("DATABASE_URL").unwrap_or_else(|_| {
         "postgres://postgres:mysecretpassword@postgres:5432/postgres".to_string()

@@ -13,7 +13,7 @@ use crate::market::manager::MarketManager;
 
 pub async fn start_server(address: String) -> Result<(), Box<dyn std::error::Error>> {
     let adr = address.parse().unwrap();
-    info!("Bitrade Server listening on {}", address);
+    info!("Bitrade server starting on {}", address);
 
     let database_url = get_database_url();
     let pool_size = 10;
