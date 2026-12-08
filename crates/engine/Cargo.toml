@@ -26,6 +26,9 @@ tracing.workspace = true
 colored.workspace = true
 thiserror.workspace = true
 
+[dev-dependencies]
+database = { workspace = true, features = ["test-support"] }
+
 [build-dependencies]
 tonic-build.workspace = true
 

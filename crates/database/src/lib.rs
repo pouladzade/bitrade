@@ -1,6 +1,8 @@
 #![recursion_limit = "512"]
 
 pub mod filters;
+#[cfg(feature = "test-support")]
+pub mod memory;
 pub mod models;
 pub mod provider;
 pub mod repository;

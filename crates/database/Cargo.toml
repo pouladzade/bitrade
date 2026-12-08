@@ -6,6 +6,10 @@ repository.workspace = true
 rust-version.workspace = true
 edition = "2024"
 
+[features]
+# An in-memory DatabaseProvider (database::memory) for tests of other crates.
+test-support = []
+
 [dependencies]
 # Database
 diesel.workspace = true
