@@ -13,13 +13,13 @@ Main continuous integration workflow that runs on every push and pull request.
 
 - **Build and Test**: Compiles the project, runs tests, and performs code quality checks
 - **Security Audit**: Runs `cargo audit` to check for known vulnerabilities
-- **Dependency Updates**: Checks for outdated dependencies using `cargo outdated`
+- **Dependency Updates**: Prints the `cargo outdated` report. Informational: the job is marked `continue-on-error`, so newer releases never fail a pull request
 
 **Features:**
 
 - PostgreSQL service container for database tests
 - Rust toolchain caching for faster builds
-- Code formatting and linting checks
+- Code formatting and linting checks (Clippy with `-D warnings`)
 - Release build verification
 
 ### 2. Database (`database.yml`)
@@ -38,24 +38,15 @@ Handles database migrations and schema validation.
 
 ### 3. Code Quality (`code-quality.yml`)
 
-Performs comprehensive code quality checks.
+Performs code quality checks. Installs `protobuf-compiler`, `libpq-dev` and `pkg-config` first, because the build scripts need them.
 
 **Checks:**
 
 - Code formatting with `rustfmt`
 - Linting with `clippy`
-- Unused dependency detection
 - Dead code detection
 - Workspace structure validation (`crates/*`, `docs/`, `scripts/`)
 - TODO/FIXME comment detection
-
-### 4. Rust (`rust.yml`)
-
-Minimal build-and-test workflow on pushes and pull requests to `main`.
-
-### 5. SLSA provenance (`generator-generic-ossf-slsa3-publish.yml`)
-
-Generates SLSA level 3 provenance for release artifacts.
 
 ## Local Development
 
@@ -63,7 +54,7 @@ To run the same checks locally:
 
 ```bash
 # Install required tools
-cargo install cargo-audit cargo-outdated cargo-udeps
+cargo install cargo-audit cargo-outdated
 
 # Format code
 cargo fmt --all
@@ -79,9 +70,6 @@ cargo audit
 
 # Check for outdated dependencies
 cargo outdated
-
-# Check for unused dependencies
-cargo udeps --all-targets
 ```
 
 ## Environment Variables

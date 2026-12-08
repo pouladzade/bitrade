@@ -104,6 +104,8 @@ jobs:
   dependency-updates:
     name: Check for dependency updates
     runs-on: ubuntu-latest
+    # Informational: the report is printed but never fails the pull request.
+    continue-on-error: true
 
     steps:
       - name: Checkout code
@@ -119,4 +121,4 @@ jobs:
         run: cargo install cargo-outdated
 
       - name: Check for outdated dependencies
-        run: cargo outdated --exit-code 1
+        run: cargo outdated
