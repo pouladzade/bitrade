@@ -436,7 +436,6 @@ fn a_new_book_resumes_the_orders_that_are_still_open_in_the_database() {
 // --- Known bugs from docs/audit/01-correctness.md -------------------------
 
 #[test]
-#[ignore = "COR-06: limit trades execute at the taker's price instead of the resting order's"]
 fn a_taker_buy_trades_at_the_resting_asks_better_price() {
     let (db, mut book) = setup(&["alice", "bob"]);
     book.add_order(limit("bob", OrderSide::Sell, "90", "1").build())
@@ -451,7 +450,20 @@ fn a_taker_buy_trades_at_the_resting_asks_better_price() {
 }
 
 #[test]
-#[ignore = "COR-05: a cancelled order stays in the book and breaks the next crossing order"]
+fn a_taker_sell_trades_at_the_resting_bids_better_price() {
+    let (db, mut book) = setup(&["alice", "bob"]);
+    book.add_order(limit("alice", OrderSide::Buy, "100", "1").build())
+        .unwrap();
+
+    let trades = book
+        .add_order(limit("bob", OrderSide::Sell, "90", "1").at(2_000).build())
+        .unwrap();
+
+    assert_eq!(trades[0].price, dec("100"));
+    assert_eq!(available(&db, "bob", "USDT"), dec("1000100"));
+}
+
+#[test]
 fn a_cancelled_resting_order_no_longer_matches() {
     let (db, mut book) = setup(&["alice", "bob"]);
     let sell = limit("bob", OrderSide::Sell, "100", "1").build();

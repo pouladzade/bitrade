@@ -315,16 +315,15 @@ impl<P: DatabaseProvider> OrderBook<P> {
             (OrderType::Market, OrderType::Limit) => Ok(seller.price.clone()),
             (OrderType::Limit, OrderType::Market) => Ok(buyer.price.clone()),
 
-            // 1- If you place a buy limit order, and a seller is willing to sell at a price lower than your limit,
-            // your order will execute at that lower price.
-            // 2- In the same way, if you place a sell limit order, and a buyer is willing to buy at a price
-            // higher than your limit price, your order will execute at that higher price.
-            // Note: [buyer price is always the higher price(Or equal price) otherwise the order will not be matched]
+            // Limit against limit: the trade executes at the resting (maker)
+            // order's price, so the taker receives any price improvement. A
+            // taker buy meets a resting ask and trades at the ask price; a
+            // taker sell meets a resting bid and trades at the bid price.
             (OrderType::Limit, OrderType::Limit) => {
                 if is_buyer_taker {
-                    Ok(buyer.price.clone()) // best price for seller
+                    Ok(seller.price.clone())
                 } else {
-                    Ok(seller.price.clone()) // best price for buyer
+                    Ok(buyer.price.clone())
                 }
             }
         }
